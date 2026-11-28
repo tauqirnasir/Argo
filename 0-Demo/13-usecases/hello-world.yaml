@@ -1,11 +1,32 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  generateName: hello-world-
+  name: nginx-deployment
 spec:
-  entrypoint: whalesay
-  templates:
-  - name: whalesay
-    container:
-      image: quay.io/argoproj/argosay:v2
-      args: ["echo", "Hello, Argo!"]
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx
+  ports:
+  - port: 80
+    targetPort: 80
+
