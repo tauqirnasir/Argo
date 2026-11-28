@@ -3,10 +3,9 @@ kind: Workflow
 metadata:
   generateName: hello-world-
 spec:
-  entrypoint: hello
+  entrypoint: whalesay
   templates:
-  - name: hello
+  - name: whalesay
     container:
-      image: alpine:latest
-      command: [echo]
-      args: ["Hello, Argo!"]
+      image: quay.io/argoproj/argosay:v2
+      args: ["echo", "Hello, Argo!"]
