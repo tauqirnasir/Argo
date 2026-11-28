@@ -1,18 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
-kind: Application
+kind: Workflow
 metadata:
-  name: nginx-app
-  namespace: argocd # Namespace where Argo CD itself is installed
+  generateName: hello-world-
+  labels:
+    workflows.argoproj.io/archive-strategy: "false"
+  annotations:
+    workflows.argoproj.io/description: |
+    This is a simple hello world example.
 spec:
-  project: default
-  source:
-    repoURL: https://charts.bitnami.com/bitnami
-    chart: nginx
-    targetRevision: 18.2.4
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: argo # Target namespace where Nginx will be deployed
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
+  serviceAccountName: argo-workflow-sa
+  entrypoint: whalesay
+  templates:
+  - name: whalesay
+    container:
+      image: docker/whalesay:latest
+      command: [cowsay]
+      args: ["hello world!"]
