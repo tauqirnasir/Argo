@@ -12,6 +12,6 @@ spec:
   templates:
     - name: hello-world
       container:
-        image: busybox:latest
+        image: alpine:latest
         command: [echo]
         args: ["hello world!"]
