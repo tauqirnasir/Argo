@@ -15,4 +15,4 @@ spec:
       container:
         image: argoproj/argosay:v2
         command: [echo]
-        args: ["hello world!"]
+        args: ["hello world"]
