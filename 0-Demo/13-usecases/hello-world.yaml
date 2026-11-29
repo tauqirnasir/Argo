@@ -12,6 +12,6 @@ spec:
   templates:
     - name: hello-world
       container:
-        image: alpine:latest
+        image: ghcr.io/argoproj/argosay:v2
         command: [echo]
         args: ["hello world!"]
