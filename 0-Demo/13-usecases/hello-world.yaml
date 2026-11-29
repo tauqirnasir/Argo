@@ -9,9 +9,9 @@ metadata:
       This is a simple hello world example.
 spec:
   serviceAccountName: argo-workflow-sa
-  entrypoint: whalesay
+  entrypoint: hello-world
   templates:
-    - name: whalesay
+    - name: hello-world
       container:
         image: argoproj/argosay:v2
         command: [echo]
