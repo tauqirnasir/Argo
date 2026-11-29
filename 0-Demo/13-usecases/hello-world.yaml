@@ -13,6 +13,6 @@ spec:
   templates:
     - name: hello-world
       container:
-        image: ghcr.io/argoproj/argosay:v2
+        image: image: argoproj/argosay:v2
         command: [echo]
         args: ["hello world!"]
