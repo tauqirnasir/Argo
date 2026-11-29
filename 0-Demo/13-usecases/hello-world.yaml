@@ -8,6 +8,7 @@ metadata:
     workflows.argoproj.io/description: |
       This is a simple hello world example.
 spec:
+  serviceAccountName: argo-workflow-sa
   entrypoint: hello-world
   templates:
     - name: hello-world
